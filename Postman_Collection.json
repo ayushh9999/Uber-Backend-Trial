@@ -1,0 +1,301 @@
+{
+  "info": {
+    "name": "Ride Sharing Microservices",
+    "description": "API collection for testing the ride-sharing microservices application",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "User Service",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/user/register",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["user", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/user/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["user", "login"]
+            }
+          }
+        },
+        {
+          "name": "Get User Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_USER_TOKEN_HERE"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/user/profile",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["user", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Logout User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_USER_TOKEN_HERE"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/user/logout",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["user", "logout"]
+            }
+          }
+        },
+        {
+          "name": "Wait for Accepted Ride (Long Polling)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_USER_TOKEN_HERE"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/user/accepted-ride",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["user", "accepted-ride"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Captain Service",
+      "item": [
+        {
+          "name": "Register Captain",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jane Driver\",\n  \"email\": \"jane@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/captain/register",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["captain", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login Captain",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"jane@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/captain/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["captain", "login"]
+            }
+          }
+        },
+        {
+          "name": "Get Captain Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_CAPTAIN_TOKEN_HERE"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/captain/profile",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["captain", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Toggle Captain Availability",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_CAPTAIN_TOKEN_HERE"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/captain/toggle-availability",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["captain", "toggle-availability"]
+            }
+          }
+        },
+        {
+          "name": "Wait for New Ride (Long Polling)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_CAPTAIN_TOKEN_HERE"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/captain/new-ride",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["captain", "new-ride"]
+            }
+          }
+        },
+        {
+          "name": "Logout Captain",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_CAPTAIN_TOKEN_HERE"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/captain/logout",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["captain", "logout"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ride Service",
+      "item": [
+        {
+          "name": "Create Ride (User)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_USER_TOKEN_HERE"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pickup\": \"123 Main Street, Downtown\",\n  \"destination\": \"456 Oak Avenue, Uptown\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/ride/create-ride",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["ride", "create-ride"]
+            }
+          }
+        },
+        {
+          "name": "Accept Ride (Captain)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_CAPTAIN_TOKEN_HERE"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/ride/accept-ride?rideId=RIDE_ID_HERE",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["ride", "accept-ride"],
+              "query": [
+                {
+                  "key": "rideId",
+                  "value": "RIDE_ID_HERE"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "ride-sharing-microservices",
+  "version": "1.0.0",
+  "description": "A microservices-based ride-sharing application",
+  "scripts": {
+    "install-all": "cd user && npm install && cd ../captain && npm install && cd ../ride && npm install && cd ../gateway && npm install",
+    "start:gateway": "cd gateway && node app.js",
+    "start:user": "cd user && node server.js",
+    "start:captain": "cd captain && node server.js",
+    "start:ride": "cd ride && node server.js"
+  },
+  "keywords": [
+    "microservices",
+    "ride-sharing",
+    "express",
+    "mongodb",
+    "rabbitmq"
+  ],
+  "author": "",
+  "license": "ISC"
+}
